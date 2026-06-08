@@ -1,0 +1,1337 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="NovaFlow is a premium personal productivity workspace for organizing projects, ideas, tasks, and creative workflows."
+    />
+    <meta name="theme-color" content="#070913" />
+    <title>NovaFlow | Creative Workflow Workspace</title>
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="./public/favicon.ico" />
+    <link
+      rel="preload"
+      href="fonts/woff2/Dana-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/woff2/Dana-DemiBold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./styles.css?v=1.1.1" />
+  </head>
+  <body class="lang-fa" data-language="fa">
+    <a class="skip-link" href="#main" data-i18n="accessibility.skip"
+      >پرش به محتوای اصلی</a
+    >
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <div
+      class="ambient-shape ambient-a parallax-layer"
+      data-speed="0.06"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="ambient-shape ambient-b parallax-layer"
+      data-speed="-0.045"
+      aria-hidden="true"
+    ></div>
+
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-layers" viewBox="0 0 24 24">
+        <path d="M12 3 3.5 7.5 12 12l8.5-4.5L12 3Z" />
+        <path d="m4 12 8 4.2L20 12" />
+        <path d="m4 16.5 8 4.2 8-4.2" />
+      </symbol>
+      <symbol id="icon-globe" viewBox="0 0 24 24">
+        <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
+        <path
+          d="M3.6 9h16.8M3.6 15h16.8M12 3c2.2 2.4 3.2 5.2 3.2 9S14.2 18.6 12 21c-2.2-2.4-3.2-5.2-3.2-9S9.8 5.4 12 3Z"
+        />
+      </symbol>
+      <symbol id="icon-motion" viewBox="0 0 24 24">
+        <path d="M4 17.5h7.2c3.8 0 6.8-3 6.8-6.8V4" />
+        <path d="M14 4h4v4" />
+        <path d="M4 12h6" />
+        <path d="M4 7h3" />
+      </symbol>
+      <symbol id="icon-code" viewBox="0 0 24 24">
+        <path d="m8 8-4 4 4 4" />
+        <path d="m16 8 4 4-4 4" />
+        <path d="m14 4-4 16" />
+      </symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24">
+        <path d="M4 19V5" />
+        <path d="M4 19h17" />
+        <path d="m7 15 4-4 3 3 6-8" />
+        <path d="M18 6h2v2" />
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 3 5 6v5c0 4.4 2.8 8.3 7 10 4.2-1.7 7-5.6 7-10V6l-7-3Z" />
+        <path d="m9 12 2 2 4-5" />
+      </symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24">
+        <path d="M4 6h16v12H4z" />
+        <path d="m4 7 8 6 8-6" />
+      </symbol>
+    </svg>
+
+    <header class="site-header" data-header>
+      <nav class="navbar" aria-label="Primary navigation">
+        <a class="brand magnetic" href="#hero" aria-label="NovaFlow home">
+          <span class="brand-mark" aria-hidden="true">
+            <img
+              class="brand-logo"
+              src="./public/favicon.ico"
+              alt=""
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'grid';
+              "
+            />
+            <span class="brand-fallback">N</span>
+          </span>
+
+          <span>NovaFlow</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          data-nav-toggle
+        >
+          <span class="sr-only" data-i18n="nav.menu">منو</span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="nav-menu" id="nav-menu" data-nav-menu>
+          <a href="#features" data-i18n="nav.features">ویژگی‌ها</a>
+          <a href="#showcase" data-i18n="nav.showcase">نمایش</a>
+          <a href="#workflow" data-i18n="nav.workflow">فرآیند</a>
+          <a href="#pricing" data-i18n="nav.pricing">قیمت‌گذاری</a>
+          <a href="#opensource" data-i18n="nav.opensource">متن‌باز</a>
+          <a href="#faq" data-i18n="nav.faq">پرسش‌ها</a>
+          <a href="#contact" data-i18n="nav.contact">تماس</a>
+        </div>
+
+        <div class="nav-actions">
+          <button
+            class="language-toggle magnetic"
+            type="button"
+            data-lang-toggle
+            aria-label="Switch language"
+          >
+            <span data-lang-current>FA</span>
+            <span class="toggle-orb" aria-hidden="true"></span>
+            <span data-lang-next>EN</span>
+          </button>
+          <a class="nav-cta magnetic" href="#opensource" data-i18n="nav.cta"
+            >دریافت پروژه</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero: first impression, animated mesh, and product-style preview. -->
+      <section class="hero section" id="hero" aria-labelledby="hero-title">
+        <div
+          class="mesh mesh-one parallax-layer"
+          data-speed="0.12"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="mesh mesh-two parallax-layer"
+          data-speed="-0.08"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="hero-grid parallax-layer"
+          data-speed="0.05"
+          aria-hidden="true"
+        ></div>
+
+        <div class="section-shell hero-shell">
+          <div class="hero-content">
+            <p class="eyebrow reveal" data-i18n="hero.eyebrow">
+              فضای کار هوشمند برای ذهن‌های خلاق
+            </p>
+            <h1
+              class="hero-title reveal"
+              id="hero-title"
+              data-i18n="hero.title"
+            >
+              پروژه‌ها، ایده‌ها و تمرکزتان را در یک جریان شفاف نگه دارید.
+            </h1>
+            <p class="hero-description reveal" data-i18n="hero.description">
+              NovaFlow فضای کاری لوکس برای برنامه‌ریزی پروژه‌ها، ثبت ایده‌ها و
+              تبدیل کارهای پراکنده به جریان‌های قابل اجراست.
+            </p>
+            <div class="hero-actions reveal">
+              <a
+                class="btn btn-primary magnetic"
+                href="#showcase"
+                data-i18n="hero.primary"
+                >شروع جریان کاری</a
+              >
+              <a
+                class="btn btn-secondary magnetic"
+                href="#opensource"
+                data-i18n="hero.secondary"
+                >دیدن نمونه محصول</a
+              >
+            </div>
+            <div class="hero-meta reveal" aria-label="Project highlights">
+              <span data-i18n="hero.metaOne">تمرکز روزانه</span>
+              <span data-i18n="hero.metaTwo">پروژه‌های منظم</span>
+              <span data-i18n="hero.metaThree">ایده‌های قابل اجرا</span>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal" aria-label="NovaFlow product preview">
+            <div
+              class="orbital-card glass-card parallax-layer"
+              data-speed="-0.04"
+            >
+              <div class="visual-toolbar">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="visual-dashboard">
+                <div class="pulse-node"></div>
+                <div class="metric-pill">
+                  <span data-i18n="hero.cardLabel">زمان تمرکز</span>
+                  <strong>3.4h</strong>
+                </div>
+                <div class="flow-lines" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="mini-panel panel-a">
+                  <span data-i18n="hero.panelOne">وظایف امروز</span>
+                  <strong>12</strong>
+                </div>
+                <div class="mini-panel panel-b">
+                  <span data-i18n="hero.panelTwo">پروژه‌های فعال</span>
+                  <strong>7</strong>
+                </div>
+                <div class="visual-ring" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature cards use reveal animations and stay dependency-free. -->
+      <section
+        class="section features"
+        id="features"
+        aria-labelledby="features-title"
+      >
+        <div class="section-shell">
+          <div class="section-heading reveal">
+            <p class="eyebrow" data-i18n="features.eyebrow">ویژگی‌های اصلی</p>
+            <h2 id="features-title" data-i18n="features.title">
+              همه‌چیز برای یک ارائه‌ی درخشان
+            </h2>
+            <p data-i18n="features.description">
+              NovaFlow برای روزهایی ساخته شده که ایده‌ها سریع می‌آیند، اولویت‌ها
+              تغییر می‌کنند و شما هنوز باید با آرامش خروجی بسازید.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card reveal">
+              <div class="icon-box" aria-hidden="true">
+                <svg><use href="#icon-layers"></use></svg>
+              </div>
+              <h3 data-i18n="features.items.0.title">هویت بصری ممتاز</h3>
+              <p data-i18n="features.items.0.text">
+                تایپوگرافی جسور، کارت‌های شیشه‌ای و پس‌زمینه‌ی مش پویا برای
+                اولین نگاه ماندگار.
+              </p>
+            </article>
+            <article class="feature-card reveal">
+              <div class="icon-box icon-box-alt" aria-hidden="true">
+                <svg><use href="#icon-globe"></use></svg>
+              </div>
+              <h3 data-i18n="features.items.1.title">دو زبانه‌ی واقعی</h3>
+              <p data-i18n="features.items.1.text">
+                تغییر زبان بدون رفرش، تنظیم خودکار جهت صفحه و متن‌هایی طبیعی
+                برای فارسی و انگلیسی.
+              </p>
+            </article>
+            <article class="feature-card reveal">
+              <div class="icon-box icon-box-warm" aria-hidden="true">
+                <svg><use href="#icon-motion"></use></svg>
+              </div>
+              <h3 data-i18n="features.items.2.title">تعاملات نرم</h3>
+              <p data-i18n="features.items.2.text">
+                افکت‌های پارالاکس، نشانگر پیشرفت، آشکارسازی اسکرولی و دکمه‌های
+                مگنتیک با عملکرد روان.
+              </p>
+            </article>
+            <article class="feature-card reveal">
+              <div class="icon-box icon-box-cool" aria-hidden="true">
+                <svg><use href="#icon-code"></use></svg>
+              </div>
+              <h3 data-i18n="features.items.3.title">گزارش تمرکز</h3>
+              <p data-i18n="features.items.3.text">
+                ببینید زمان عمیق‌تان کجا خرج شده، چه چیزهایی جلو رفته و فردا با
+                چه اولویتی شروع کنید.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section interactive"
+        id="interactive"
+        aria-labelledby="interactive-title"
+      >
+        <div class="section-shell">
+          <div class="section-heading reveal">
+            <p class="eyebrow" data-i18n="interactive.eyebrow">
+              جریان کاری تعاملی
+            </p>
+            <h2 id="interactive-title" data-i18n="interactive.title">
+              هر چیزی جای خودش را دارد؛ ایده، تصمیم، کار و تحویل
+            </h2>
+            <p data-i18n="interactive.description">
+              بین بخش‌های اصلی NovaFlow جابه‌جا شوید و ببینید چطور یک روز شلوغ
+              به مسیر کاری قابل مدیریت تبدیل می‌شود.
+            </p>
+          </div>
+
+          <div class="feature-console glass-card reveal" data-tabs>
+            <div
+              class="tab-list"
+              role="tablist"
+              aria-label="Interactive feature showcase"
+            >
+              <button
+                class="tab-button is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="tab-panel-0"
+                id="tab-0"
+                data-tab="0"
+              >
+                <svg aria-hidden="true"><use href="#icon-layers"></use></svg>
+                <span data-i18n="interactive.tabs.0.label">Capture</span>
+              </button>
+              <button
+                class="tab-button"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="tab-panel-1"
+                id="tab-1"
+                data-tab="1"
+              >
+                <svg aria-hidden="true"><use href="#icon-motion"></use></svg>
+                <span data-i18n="interactive.tabs.1.label">Focus</span>
+              </button>
+              <button
+                class="tab-button"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="tab-panel-2"
+                id="tab-2"
+                data-tab="2"
+              >
+                <svg aria-hidden="true"><use href="#icon-globe"></use></svg>
+                <span data-i18n="interactive.tabs.2.label">Review</span>
+              </button>
+            </div>
+
+            <div class="tab-panels">
+              <article
+                class="tab-panel is-active"
+                id="tab-panel-0"
+                role="tabpanel"
+                aria-labelledby="tab-0"
+                data-tab-panel="0"
+              >
+                <div>
+                  <p class="micro-label" data-i18n="interactive.tabs.0.kicker">
+                    سیستم بصری
+                  </p>
+                  <h3 data-i18n="interactive.tabs.0.title">
+                    شبکه‌ای از کارت‌ها، نور و تایپوگرافی که آماده‌ی ارائه است.
+                  </h3>
+                  <p data-i18n="interactive.tabs.0.text">
+                    کامپوزیشن هر بخش با عمق، ریتم و کنتراست طراحی شده تا در
+                    موبایل و دسکتاپ همچنان لوکس و خوانا بماند.
+                  </p>
+                </div>
+                <div class="panel-visual">
+                  <span></span><span></span><span></span>
+                </div>
+              </article>
+              <article
+                class="tab-panel"
+                id="tab-panel-1"
+                role="tabpanel"
+                aria-labelledby="tab-1"
+                data-tab-panel="1"
+                hidden
+              >
+                <div>
+                  <p class="micro-label" data-i18n="interactive.tabs.1.kicker">
+                    حرکت کنترل‌شده
+                  </p>
+                  <h3 data-i18n="interactive.tabs.1.title">
+                    انیمیشن‌هایی که حس premium می‌دهند، نه حواس‌پرتی.
+                  </h3>
+                  <p data-i18n="interactive.tabs.1.text">
+                    پارالاکس سبک، آشکارسازی مرحله‌ای، کارت‌های tilt و دکمه‌های
+                    magnetic با requestAnimationFrame هماهنگ شده‌اند.
+                  </p>
+                </div>
+                <div class="motion-map" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i>
+                </div>
+              </article>
+              <article
+                class="tab-panel"
+                id="tab-panel-2"
+                role="tabpanel"
+                aria-labelledby="tab-2"
+                data-tab-panel="2"
+                hidden
+              >
+                <div>
+                  <p class="micro-label" data-i18n="interactive.tabs.2.kicker">
+                    RTL / LTR
+                  </p>
+                  <h3 data-i18n="interactive.tabs.2.title">
+                    زبان فقط متن نیست؛ جهت، ریتم و حس خواندن هم تغییر می‌کند.
+                  </h3>
+                  <p data-i18n="interactive.tabs.2.text">
+                    تمام متن‌ها از یک object ترجمه می‌شوند و صفحه هنگام تغییر
+                    زبان، lang، dir و فونت مناسب را هم‌زمان به‌روزرسانی می‌کند.
+                  </p>
+                </div>
+                <div class="locale-card" aria-hidden="true">
+                  <span>FA</span>
+                  <strong>RTL</strong>
+                  <span>EN</span>
+                  <strong>LTR</strong>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Showcase: CSS-built visual demo so the project works fully offline. -->
+      <section
+        class="section showcase"
+        id="showcase"
+        aria-labelledby="showcase-title"
+      >
+        <div class="section-shell showcase-shell">
+          <div class="showcase-copy reveal">
+            <p class="eyebrow" data-i18n="showcase.eyebrow">نمایش بصری</p>
+            <h2 id="showcase-title" data-i18n="showcase.title">
+              یک دموی زنده با حس محصول واقعی
+            </h2>
+            <p data-i18n="showcase.description">
+              ناحیه‌ی نمایش با لایه‌های شناور، نورهای واکنش‌گرا و نمودارهای سبک
+              ساخته شده تا بدون تصویر خارجی هم پرجزئیات و چشمگیر بماند.
+            </p>
+            <div
+              class="showcase-tabs"
+              role="list"
+              aria-label="NovaFlow capabilities"
+            >
+              <span role="listitem" data-i18n="showcase.tags.0"
+                >طراحی واکنش‌گرا</span
+              >
+              <span role="listitem" data-i18n="showcase.tags.1"
+                >حرکت کنترل‌شده</span
+              >
+              <span role="listitem" data-i18n="showcase.tags.2"
+                >کدنویسی تمیز</span
+              >
+            </div>
+          </div>
+
+          <div class="demo-stage reveal" data-tilt>
+            <div class="demo-glow" aria-hidden="true"></div>
+            <div class="demo-window glass-card">
+              <div class="demo-sidebar">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="demo-main">
+                <div class="demo-header">
+                  <div>
+                    <span data-i18n="showcase.demoLabel">نمای کلی پروژه</span>
+                    <strong>NovaFlow</strong>
+                  </div>
+                  <span class="status-dot" data-i18n="showcase.demoStatus"
+                    >زنده</span
+                  >
+                </div>
+                <div class="product-layers" aria-hidden="true">
+                  <div class="task-stack">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="orbit-icons">
+                    <i
+                      ><svg><use href="#icon-layers"></use></svg
+                    ></i>
+                    <i
+                      ><svg><use href="#icon-motion"></use></svg
+                    ></i>
+                    <i
+                      ><svg><use href="#icon-shield"></use></svg
+                    ></i>
+                  </div>
+                  <div class="focus-card">
+                    <small data-i18n="showcase.focusLabel">جلسه تمرکز</small>
+                    <strong>42m</strong>
+                  </div>
+                </div>
+                <div class="demo-cards">
+                  <div>
+                    <span data-i18n="showcase.demoOne">ایده‌های مرتب‌شده</span>
+                    <strong>128</strong>
+                  </div>
+                  <div>
+                    <span data-i18n="showcase.demoTwo">پروژه‌های کامل‌شده</span>
+                    <strong>36</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section workflow"
+        id="workflow"
+        aria-labelledby="workflow-title"
+      >
+        <div class="section-shell">
+          <div class="section-heading reveal">
+            <p class="eyebrow" data-i18n="workflow.eyebrow">فرآیند</p>
+            <h2 id="workflow-title" data-i18n="workflow.title">
+              از ایده تا انتشار، در سه حرکت
+            </h2>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-item reveal">
+              <span class="timeline-index">01</span>
+              <h3 data-i18n="workflow.steps.0.title">کپی و اجرا</h3>
+              <p data-i18n="workflow.steps.0.text">
+                فایل‌ها را در هر پوشه‌ای قرار دهید و index.html را مستقیم در
+                مرورگر باز کنید.
+              </p>
+            </article>
+            <article class="timeline-item reveal">
+              <span class="timeline-index">02</span>
+              <h3 data-i18n="workflow.steps.1.title">شخصی‌سازی محتوا</h3>
+              <p data-i18n="workflow.steps.1.text">
+                موارد پراکنده را به پروژه، اولویت و جلسه‌ی تمرکز تبدیل کنید.
+              </p>
+            </article>
+            <article class="timeline-item reveal">
+              <span class="timeline-index">03</span>
+              <h3 data-i18n="workflow.steps.2.title">انتشار متن‌باز</h3>
+              <p data-i18n="workflow.steps.2.text">
+                پیشرفت را ببینید، تصمیم‌های باز را ببندید و خروجی واقعی بسازید.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section stats" aria-labelledby="stats-title">
+        <div class="section-shell stats-shell">
+          <div class="stats-copy reveal">
+            <p class="eyebrow" data-i18n="stats.eyebrow">اعداد مهم</p>
+            <h2 id="stats-title" data-i18n="stats.title">
+              کوچک در وابستگی، بزرگ در تجربه
+            </h2>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card reveal">
+              <strong data-count="0">0</strong>
+              <span data-i18n="stats.items.0">کتابخانه خارجی</span>
+            </div>
+            <div class="stat-card reveal">
+              <strong data-count="2">0</strong>
+              <span data-i18n="stats.items.1">زبان آماده</span>
+            </div>
+            <div class="stat-card reveal">
+              <strong data-count="18">0</strong>
+              <span data-i18n="stats.items.2">بخش کاربردی</span>
+            </div>
+            <div class="stat-card reveal">
+              <strong data-count="100">0</strong>
+              <span data-i18n="stats.items.3">درصد قابل شخصی‌سازی</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section metrics"
+        id="metrics"
+        aria-labelledby="metrics-title"
+      >
+        <div class="section-shell metrics-shell">
+          <div class="metrics-copy reveal">
+            <p class="eyebrow" data-i18n="metrics.eyebrow">نمودار رشد</p>
+            <h2 id="metrics-title" data-i18n="metrics.title">
+              شاخص‌هایی که داستان کیفیت محصول را نشان می‌دهند
+            </h2>
+            <p data-i18n="metrics.description">
+              NovaFlow هر هفته تصویر واضح‌تری از زمان تمرکز، پروژه‌های کامل‌شده
+              و ایده‌های تبدیل‌شده به خروجی می‌سازد.
+            </p>
+            <div class="insight-list">
+              <div class="insight-pill reveal">
+                <span data-i18n="metrics.insights.0.label">زمان تمرکز</span>
+                <strong data-i18n="metrics.insights.0.value">+۴۲٪</strong>
+              </div>
+              <div class="insight-pill reveal">
+                <span data-i18n="metrics.insights.1.label">تحویل پروژه</span>
+                <strong data-i18n="metrics.insights.1.value">۲.۱x</strong>
+              </div>
+              <div class="insight-pill reveal">
+                <span data-i18n="metrics.insights.2.label">کاهش پراکندگی</span>
+                <strong data-i18n="metrics.insights.2.value">-۳۱٪</strong>
+              </div>
+            </div>
+          </div>
+          <div class="chart-card glass-card reveal" data-tilt>
+            <div class="chart-header">
+              <div>
+                <span data-i18n="metrics.chartLabel">داشبورد زنده</span>
+                <strong data-i18n="metrics.chartTitle">عمق تمرکز</strong>
+              </div>
+              <span class="status-dot" data-i18n="metrics.chartStatus"
+                >رو به رشد</span
+              >
+            </div>
+            <svg
+              class="analytics-chart"
+              viewBox="0 0 620 360"
+              role="img"
+              aria-labelledby="chart-title chart-desc"
+              data-chart
+            >
+              <title id="chart-title" data-i18n="metrics.a11yTitle">
+                نمودار رشد NovaFlow
+              </title>
+              <desc id="chart-desc" data-i18n="metrics.a11yDesc">
+                نمودار خطی و میله‌ای برای نمایش رشد، عملکرد و پذیرش کاربر.
+              </desc>
+              <defs>
+                <linearGradient id="chartGradient" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#66e5ff" />
+                  <stop offset="52%" stop-color="#82f7bd" />
+                  <stop offset="100%" stop-color="#ffd166" />
+                </linearGradient>
+                <linearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#a78bfa" />
+                  <stop offset="100%" stop-color="#ff7b7b" />
+                </linearGradient>
+              </defs>
+              <g class="chart-grid" aria-hidden="true">
+                <path d="M60 60H570" />
+                <path d="M60 130H570" />
+                <path d="M60 200H570" />
+                <path d="M60 270H570" />
+              </g>
+              <g class="chart-bars" data-chart-bars aria-hidden="true"></g>
+              <path
+                class="chart-line"
+                data-chart-line
+                fill="none"
+                stroke="url(#chartGradient)"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <g class="chart-points" data-chart-points aria-hidden="true"></g>
+            </svg>
+            <div
+              class="chart-tooltip"
+              data-chart-tooltip
+              role="status"
+              aria-live="polite"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section roadmap"
+        id="roadmap"
+        aria-labelledby="roadmap-title"
+      >
+        <div class="section-shell">
+          <div class="section-heading reveal">
+            <p class="eyebrow" data-i18n="roadmap.eyebrow">نقشه راه</p>
+            <h2 id="roadmap-title" data-i18n="roadmap.title">
+              یک مسیر انتشار که برای پروژه‌های واقعی قابل باور است
+            </h2>
+            <p data-i18n="roadmap.description">
+              از طراحی اولیه تا جامعه‌ی متن‌باز، هر مرحله با هدف ساخت یک تجربه‌ی
+              قابل رشد تعریف شده است.
+            </p>
+          </div>
+          <div class="roadmap-grid">
+            <article class="roadmap-card reveal">
+              <span>01</span>
+              <h3 data-i18n="roadmap.items.0.title">هسته‌ی طراحی</h3>
+              <p data-i18n="roadmap.items.0.text">
+                سیستم رنگ، تایپوگرافی، بخش‌های اصلی و ساختار ترجمه کامل می‌شود.
+              </p>
+            </article>
+            <article class="roadmap-card reveal">
+              <span>02</span>
+              <h3 data-i18n="roadmap.items.1.title">تعامل و داده</h3>
+              <p data-i18n="roadmap.items.1.text">
+                اسلایدر، تب‌ها، نمودارها و میکرواینترکشن‌های کاربرمحور اضافه
+                می‌شوند.
+              </p>
+            </article>
+            <article class="roadmap-card reveal">
+              <span>03</span>
+              <h3 data-i18n="roadmap.items.2.title">آماده‌سازی متن‌باز</h3>
+              <p data-i18n="roadmap.items.2.text">
+                مستندات، راهنمای شخصی‌سازی، ساختار تمیز و استانداردهای
+                دسترس‌پذیری نهایی می‌شوند.
+              </p>
+            </article>
+            <article class="roadmap-card reveal">
+              <span>04</span>
+              <h3 data-i18n="roadmap.items.3.title">اکوسیستم</h3>
+              <p data-i18n="roadmap.items.3.text">
+                پیشرفت، انرژی و گلوگاه‌ها دیده می‌شوند تا هفته‌ی بعد هوشمندتر
+                شروع شود.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section opensource"
+        id="opensource"
+        aria-labelledby="opensource-title"
+      >
+        <div class="section-shell opensource-shell glass-card reveal">
+          <div>
+            <p class="eyebrow" data-i18n="opensource.eyebrow">متن‌باز</p>
+            <h2 id="opensource-title" data-i18n="opensource.title">
+              NovaFlow با ریتم شما سازگار می‌شود
+            </h2>
+            <p data-i18n="opensource.description">
+              از برنامه‌ی شخصی تا فضای کاری تیم کوچک، می‌توانید نماها، جریان‌ها
+              و زبان رابط را مطابق سبک کار خودتان تنظیم کنید.
+            </p>
+          </div>
+          <div class="repo-card">
+            <div class="repo-top">
+              <span class="repo-icon" aria-hidden="true"></span>
+              <span>github.com/yourname/novaflow</span>
+            </div>
+            <div class="repo-stats" aria-label="Repository highlights">
+              <span data-i18n="opensource.repoOne">MIT پیشنهاد شده</span>
+              <span data-i18n="opensource.repoTwo">مناسب فرد و تیم</span>
+            </div>
+            <a
+              class="btn btn-primary magnetic"
+              href="https://github.com/"
+              target="_blank"
+              rel="noreferrer"
+              data-i18n="opensource.cta"
+              >دیدن نسخه آزاد</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section pricing"
+        id="pricing"
+        aria-labelledby="pricing-title"
+      >
+        <div class="section-shell">
+          <div class="section-heading reveal">
+            <p class="eyebrow" data-i18n="pricing.eyebrow">قیمت‌گذاری</p>
+            <h2 id="pricing-title" data-i18n="pricing.title">
+              پلن‌هایی برای نمایش، توسعه و انتشار
+            </h2>
+            <p data-i18n="pricing.description">
+              با یک فضای ساده شروع کنید و وقتی پروژه‌ها، مشتری‌ها و اعضای تیم
+              بیشتر شدند، امکانات پیشرفته‌تر را اضافه کنید.
+            </p>
+          </div>
+          <div class="pricing-grid">
+            <article class="pricing-card reveal">
+              <span class="plan-badge" data-i18n="pricing.plans.0.badge"
+                >شروع</span
+              >
+              <h3 data-i18n="pricing.plans.0.name">Starter</h3>
+              <strong data-i18n="pricing.plans.0.price">رایگان</strong>
+              <p data-i18n="pricing.plans.0.text">
+                برای فریلنسرها، دانشجویان و سازندگانی که می‌خواهند ذهن‌شان
+                خلوت‌تر شود.
+              </p>
+              <ul>
+                <li data-i18n="pricing.plans.0.features.0">Inbox ایده‌ها</li>
+                <li data-i18n="pricing.plans.0.features.1">
+                  پشتیبانی دو زبانه
+                </li>
+                <li data-i18n="pricing.plans.0.features.2">
+                  گزارش تمرکز هفتگی
+                </li>
+              </ul>
+              <a
+                class="btn btn-secondary magnetic"
+                href="#opensource"
+                data-i18n="pricing.plans.0.cta"
+                >شروع رایگان</a
+              >
+            </article>
+            <article class="pricing-card pricing-card-featured reveal">
+              <span class="plan-badge" data-i18n="pricing.plans.1.badge"
+                >محبوب</span
+              >
+              <h3 data-i18n="pricing.plans.1.name">Studio</h3>
+              <strong data-i18n="pricing.plans.1.price">سفارشی</strong>
+              <p data-i18n="pricing.plans.1.text">
+                برای تولیدکنندگان محتوا و طراحانی که چند پروژه را هم‌زمان جلو
+                می‌برند.
+              </p>
+              <ul>
+                <li data-i18n="pricing.plans.1.features.0">
+                  جلسه‌های تمرکز نامحدود
+                </li>
+                <li data-i18n="pricing.plans.1.features.1">
+                  بهینه‌سازی UX و کپی
+                </li>
+                <li data-i18n="pricing.plans.1.features.2">
+                  آماده برای انتشار عمومی
+                </li>
+              </ul>
+              <a
+                class="btn btn-primary magnetic"
+                href="#contact"
+                data-i18n="pricing.plans.1.cta"
+                >فعال‌سازی Creator</a
+              >
+            </article>
+            <article class="pricing-card reveal">
+              <span class="plan-badge" data-i18n="pricing.plans.2.badge"
+                >تیمی</span
+              >
+              <h3 data-i18n="pricing.plans.2.name">Scale</h3>
+              <strong data-i18n="pricing.plans.2.price">پیشرفته</strong>
+              <p data-i18n="pricing.plans.2.text">
+                برای تیم‌هایی که به سیستم طراحی، چند صفحه و نسخه‌های قابل توسعه
+                نیاز دارند.
+              </p>
+              <ul>
+                <li data-i18n="pricing.plans.2.features.0">
+                  کامپوننت‌های بیشتر
+                </li>
+                <li data-i18n="pricing.plans.2.features.1">
+                  راهنمای برند و محتوا
+                </li>
+                <li data-i18n="pricing.plans.2.features.2">
+                  پشتیبانی برای رشد پروژه
+                </li>
+              </ul>
+              <a
+                class="btn btn-secondary magnetic"
+                href="#contact"
+                data-i18n="pricing.plans.2.cta"
+                >صحبت با تیم</a
+              >
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section comparison"
+        id="comparison"
+        aria-labelledby="comparison-title"
+      >
+        <div class="section-shell comparison-shell">
+          <div class="section-heading reveal">
+            <p class="eyebrow" data-i18n="comparison.eyebrow">مقایسه</p>
+            <h2 id="comparison-title" data-i18n="comparison.title">
+              وقتی ابزارها جدا هستند، تمرکز هزینه می‌دهد
+            </h2>
+          </div>
+          <div
+            class="comparison-table reveal"
+            role="table"
+            aria-label="NovaFlow comparison"
+          >
+            <div role="row">
+              <span role="columnheader" data-i18n="comparison.headers.0"
+                >معیار</span
+              >
+              <span role="columnheader" data-i18n="comparison.headers.1"
+                >ابزارهای پراکنده</span
+              >
+              <span role="columnheader">NovaFlow</span>
+            </div>
+            <div role="row">
+              <span role="cell" data-i18n="comparison.rows.0.label">تعامل</span>
+              <span role="cell" data-i18n="comparison.rows.0.basic"
+                >اسکرول ساده</span
+              >
+              <span role="cell" data-i18n="comparison.rows.0.nova"
+                >تب‌ها، اسلایدر، نمودار و افکت‌های هدفمند</span
+              >
+            </div>
+            <div role="row">
+              <span role="cell" data-i18n="comparison.rows.1.label"
+                >دو زبانه</span
+              >
+              <span role="cell" data-i18n="comparison.rows.1.basic"
+                >اغلب دستی و ناقص</span
+              >
+              <span role="cell" data-i18n="comparison.rows.1.nova"
+                >تغییر زنده با lang، dir و فونت مناسب</span
+              >
+            </div>
+            <div role="row">
+              <span role="cell" data-i18n="comparison.rows.2.label"
+                >آمادگی متن‌باز</span
+              >
+              <span role="cell" data-i18n="comparison.rows.2.basic"
+                >بدون مستندات کافی</span
+              >
+              <span role="cell" data-i18n="comparison.rows.2.nova"
+                >پیشرفت، گلوگاه و اولویت بعدی روشن است</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section testimonials"
+        id="testimonials"
+        aria-labelledby="testimonials-title"
+      >
+        <div class="section-shell testimonials-shell">
+          <div class="section-heading reveal">
+            <p class="eyebrow" data-i18n="testimonials.eyebrow">نظر کاربران</p>
+            <h2 id="testimonials-title" data-i18n="testimonials.title">
+              حسی شبیه محصولی که از قبل آماده‌ی جذب مخاطب است
+            </h2>
+          </div>
+          <div class="testimonial-slider glass-card reveal" data-slider>
+            <div class="testimonial-viewport">
+              <div class="testimonial-track" data-slider-track>
+                <article class="testimonial-slide is-active" data-slide="0">
+                  <p data-i18n="testimonials.items.0.quote">
+                    «NovaFlow دقیقا همان چیزی است که برای نمایش کیفیت فرانت‌اند
+                    می‌خواستم؛ هم چشمگیر است هم قابل فهم.»
+                  </p>
+                  <div>
+                    <strong data-i18n="testimonials.items.0.name"
+                      >سارا راد</strong
+                    >
+                    <span data-i18n="testimonials.items.0.role"
+                      >طراح محصول</span
+                    >
+                  </div>
+                </article>
+                <article class="testimonial-slide" data-slide="1">
+                  <p data-i18n="testimonials.items.1.quote">
+                    «NovaFlow کمک کرد صبح‌ها به جای مرتب کردن ابزارها، مستقیم
+                    وارد مهم‌ترین کار روز شوم.»
+                  </p>
+                  <div>
+                    <strong data-i18n="testimonials.items.1.name"
+                      >امیر نادری</strong
+                    >
+                    <span data-i18n="testimonials.items.1.role"
+                      >بنیان‌گذار استودیو</span
+                    >
+                  </div>
+                </article>
+                <article class="testimonial-slide" data-slide="2">
+                  <p data-i18n="testimonials.items.2.quote">
+                    «مرور هفتگی‌اش خیلی آرام اما دقیق است؛ دقیقا می‌بینم چه
+                    چیزهایی واقعا جلو رفته‌اند.»
+                  </p>
+                  <div>
+                    <strong data-i18n="testimonials.items.2.name"
+                      >نیلوفر کیانی</strong
+                    >
+                    <span data-i18n="testimonials.items.2.role"
+                      >استراتژیست محتوا</span
+                    >
+                  </div>
+                </article>
+              </div>
+            </div>
+            <div class="slider-controls">
+              <button
+                class="slider-button"
+                type="button"
+                data-slider-prev
+                data-i18n-aria-label="testimonials.prev"
+                aria-label="نظر قبلی"
+              >
+                <span aria-hidden="true">‹</span>
+              </button>
+              <div class="slider-dots" role="tablist" aria-label="Testimonials">
+                <button
+                  class="is-active"
+                  type="button"
+                  data-slider-dot="0"
+                  aria-label="Slide 1"
+                ></button>
+                <button
+                  type="button"
+                  data-slider-dot="1"
+                  aria-label="Slide 2"
+                ></button>
+                <button
+                  type="button"
+                  data-slider-dot="2"
+                  aria-label="Slide 3"
+                ></button>
+              </div>
+              <button
+                class="slider-button"
+                type="button"
+                data-slider-next
+                data-i18n-aria-label="testimonials.next"
+                aria-label="نظر بعدی"
+              >
+                <span aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section team" id="team" aria-labelledby="team-title">
+        <div class="section-shell">
+          <div class="section-heading reveal">
+            <p class="eyebrow" data-i18n="team.eyebrow">تیم نمونه</p>
+            <h2 id="team-title" data-i18n="team.title">
+              ساخته شده با ذهنیت طراحی، مهندسی و رشد
+            </h2>
+          </div>
+          <div class="team-grid">
+            <article class="team-card reveal" data-tilt>
+              <span class="avatar avatar-one" aria-hidden="true"></span>
+              <h3 data-i18n="team.members.0.name">لیلا فراهانی</h3>
+              <p data-i18n="team.members.0.role">Design Systems</p>
+            </article>
+            <article class="team-card reveal" data-tilt>
+              <span class="avatar avatar-two" aria-hidden="true"></span>
+              <h3 data-i18n="team.members.1.name">آرمان شایان</h3>
+              <p data-i18n="team.members.1.role">Frontend Engineering</p>
+            </article>
+            <article class="team-card reveal" data-tilt>
+              <span class="avatar avatar-three" aria-hidden="true"></span>
+              <h3 data-i18n="team.members.2.name">مهسا کیان</h3>
+              <p data-i18n="team.members.2.role">Growth Strategy</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section newsletter"
+        id="newsletter"
+        aria-labelledby="newsletter-title"
+      >
+        <div class="section-shell newsletter-shell glass-card reveal">
+          <div>
+            <p class="eyebrow" data-i18n="newsletter.eyebrow">خبرنامه</p>
+            <h2 id="newsletter-title" data-i18n="newsletter.title">
+              به‌روزرسانی‌های طراحی و توسعه را دریافت کنید
+            </h2>
+            <p data-i18n="newsletter.description">
+              نکته‌های کاربردی درباره نظم پروژه، تمرکز خلاق و ساختن خروجی بهتر
+              را بدون شلوغی دریافت کنید.
+            </p>
+          </div>
+          <form class="newsletter-form" data-form="newsletter">
+            <label
+              class="sr-only"
+              for="newsletter-email"
+              data-i18n="newsletter.label"
+              >ایمیل</label
+            >
+            <input
+              id="newsletter-email"
+              type="email"
+              name="email"
+              placeholder="you@example.com"
+              data-i18n-placeholder="newsletter.placeholder"
+              autocomplete="email"
+              required
+            />
+            <button
+              class="btn btn-primary magnetic"
+              type="submit"
+              data-i18n="newsletter.cta"
+            >
+              عضویت
+            </button>
+            <p class="form-message" data-form-message aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Accessible accordion with native buttons and aria-expanded states. -->
+      <section class="section faq" id="faq" aria-labelledby="faq-title">
+        <div class="section-shell faq-shell">
+          <div class="section-heading reveal">
+            <p class="eyebrow" data-i18n="faq.eyebrow">پرسش‌های پرتکرار</p>
+            <h2 id="faq-title" data-i18n="faq.title">جزئیات قبل از انتشار</h2>
+          </div>
+
+          <div class="accordion" data-accordion>
+            <div class="accordion-item reveal">
+              <button
+                class="accordion-trigger"
+                type="button"
+                aria-expanded="false"
+              >
+                <span data-i18n="faq.items.0.question"
+                  >آیا برای اجرا به سرور نیاز دارد؟</span
+                >
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+              <div class="accordion-panel">
+                <p data-i18n="faq.items.0.answer">
+                  خیر. پروژه کاملا استاتیک است و با باز کردن مستقیم index.html
+                  در مرورگر اجرا می‌شود.
+                </p>
+              </div>
+            </div>
+            <div class="accordion-item reveal">
+              <button
+                class="accordion-trigger"
+                type="button"
+                aria-expanded="false"
+              >
+                <span data-i18n="faq.items.1.question"
+                  >آیا انیمیشن‌ها برای همه کاربران مناسب‌اند؟</span
+                >
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+              <div class="accordion-panel">
+                <p data-i18n="faq.items.1.answer">
+                  بله. تنظیمات prefers-reduced-motion رعایت شده و روی موبایل
+                  افکت‌های سنگین محدود می‌شوند.
+                </p>
+              </div>
+            </div>
+            <div class="accordion-item reveal">
+              <button
+                class="accordion-trigger"
+                type="button"
+                aria-expanded="false"
+              >
+                <span data-i18n="faq.items.2.question"
+                  >چطور متن‌ها را تغییر بدهم؟</span
+                >
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+              <div class="accordion-panel">
+                <p data-i18n="faq.items.2.answer">
+                  تمام متن‌های فارسی و انگلیسی داخل شیء translations در فایل
+                  script.js قرار دارند.
+                </p>
+              </div>
+            </div>
+            <div class="accordion-item reveal">
+              <button
+                class="accordion-trigger"
+                type="button"
+                aria-expanded="false"
+              >
+                <span data-i18n="faq.items.3.question"
+                  >آیا برای پروژه‌های واقعی مناسب است؟</span
+                >
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+              <div class="accordion-panel">
+                <p data-i18n="faq.items.3.answer">
+                  بله. رابط می‌تواند با جهت راست‌به‌چپ یا چپ‌به‌راست کار کند و
+                  برای تیم‌هایی که بین فارسی و انگلیسی جابه‌جا می‌شوند روان
+                  بماند.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section contact"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
+        <div class="section-shell contact-shell">
+          <div class="contact-copy reveal">
+            <p class="eyebrow" data-i18n="contact.eyebrow">تماس</p>
+            <h2 id="contact-title" data-i18n="contact.title">
+              برای یک نسخه‌ی اختصاصی NovaFlow آماده‌اید؟
+            </h2>
+            <p data-i18n="contact.description">
+              چند خط درباره نوع پروژه‌ها، تیم و چالش تمرکزتان بفرستید تا بهترین
+              مسیر شروع را پیشنهاد کنیم.
+            </p>
+            <div class="contact-methods">
+              <a href="mailto:hello@novaflow.dev">
+                <svg aria-hidden="true"><use href="#icon-mail"></use></svg>
+                <span>hello@novaflow.dev</span>
+              </a>
+              <a href="https://github.com/" target="_blank" rel="noreferrer">
+                <svg aria-hidden="true"><use href="#icon-code"></use></svg>
+                <span>github.com/yourname</span>
+              </a>
+            </div>
+          </div>
+          <form class="contact-form glass-card reveal" data-form="contact">
+            <label>
+              <span data-i18n="contact.form.name">نام</span>
+              <input type="text" name="name" autocomplete="name" required />
+            </label>
+            <label>
+              <span data-i18n="contact.form.email">ایمیل</span>
+              <input type="email" name="email" autocomplete="email" required />
+            </label>
+            <label>
+              <span data-i18n="contact.form.message">پیام</span>
+              <textarea name="message" rows="5" required></textarea>
+            </label>
+            <button
+              class="btn btn-primary magnetic"
+              type="submit"
+              data-i18n="contact.form.cta"
+            >
+              ارسال پیام
+            </button>
+            <p class="form-message" data-form-message aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="section final-cta" aria-labelledby="final-cta-title">
+        <div class="section-shell final-cta-shell reveal">
+          <div class="cta-illustration" aria-hidden="true">
+            <svg viewBox="0 0 360 260">
+              <path
+                class="cta-orbit"
+                d="M55 144c42-92 202-111 254-30 39 61-14 128-111 128S17 206 55 144Z"
+              />
+              <path
+                class="cta-line"
+                d="M94 158c32-38 62-56 93-54 34 2 55 29 82 22"
+              />
+              <circle cx="94" cy="158" r="10" />
+              <circle cx="187" cy="104" r="14" />
+              <circle cx="269" cy="126" r="10" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow" data-i18n="finalCta.eyebrow">شروع کنید</p>
+            <h2 id="final-cta-title" data-i18n="finalCta.title">
+              یک صفحه‌ی خیره‌کننده، بدون فریم‌ورک و آماده‌ی انتشار
+            </h2>
+            <p data-i18n="finalCta.description">
+              NovaFlow را باز کنید، شخصی‌سازی کنید و به پروژه‌ای تبدیل کنید که و
+              پایان هر هفته با تصویر روشن‌تری از پیشرفت بایستید.
+            </p>
+          </div>
+          <a
+            class="btn btn-primary magnetic"
+            href="#hero"
+            data-i18n="finalCta.cta"
+            >بازگشت به شروع</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-shell footer-shell">
+        <a class="brand magnetic" href="#hero" aria-label="NovaFlow home">
+          <span class="brand-mark" aria-hidden="true">
+            <img
+              class="brand-logo"
+              src="./public/favicon.ico"
+              alt=""
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'grid';
+              "
+            />
+            <span class="brand-fallback">N</span>
+          </span>
+
+          <span>NovaFlow</span>
+        </a>
+        <p data-i18n="footer">
+          ساخته شده برای توسعه‌دهندگان خلاق، طراحان دقیق و پروژه‌های متن‌باز
+          آینده. |
+          <a
+            href="https://erfdelv.ir"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Erfan Heydari
+          </a>
+        </p>
+        <div class="footer-links">
+          <a href="#features" data-i18n="footer.links.0">ویژگی‌ها</a>
+          <a href="#opensource" data-i18n="footer.links.1">گیت‌هاب</a>
+          <a href="#faq" data-i18n="footer.links.2">پرسش‌ها</a>
+          <a href="#contact" data-i18n="footer.links.3">تماس</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./script.js?v=1.1.1" defer></script>
+  </body>
+</html>
