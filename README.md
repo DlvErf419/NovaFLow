@@ -75,7 +75,3 @@ Then open `http://localhost:8088`.
 - Navigation, language toggle, and FAQ controls are keyboard-friendly.
 - The page updates `html` `lang` and `dir` attributes dynamically.
 - Motion is reduced for users who prefer less animation.
-
-## License
-
-MIT is suggested for open-source release.
